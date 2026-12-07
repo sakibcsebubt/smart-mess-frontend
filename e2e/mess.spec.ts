@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Runs against a mess filled by scripts/seed-demo.mjs.
+// Runs against a mess filled by scripts/seed-demo.mjs of smart-mess-backend.
 const ownerPassword = process.env.OWNER_PASSWORD!;
 const memberPassword = process.env.DEMO_PASSWORD!;
 const shots = process.env.SHOTS ?? "test-results/shots";
