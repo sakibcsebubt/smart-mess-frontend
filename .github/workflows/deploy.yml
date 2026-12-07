@@ -1,0 +1,52 @@
+name: Deploy
+
+# Runs after the tests of main have passed, and waits for an approval before it touches the server.
+on:
+  workflow_run:
+    workflows: [Test]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+
+jobs:
+  build:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm run build && npm run package
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: web.zip
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://mess.concernsoft.com
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web
+      - uses: sakibcsebubt/smart-mess-backend/.github/actions/publish@0aaa59e878b760665808bae7635028756fb129b3 # Fixed version, because this step receives the server key.
+        with:
+          app: web
+          zip: web.zip
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          host-key: ${{ secrets.SSH_HOST_KEY }}
+          key: ${{ secrets.SSH_KEY }}
