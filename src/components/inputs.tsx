@@ -54,6 +54,7 @@ export function FileInput({ value, onChange, label = "Attach receipt" }: { value
 
   async function upload(file: File | undefined) {
     if (!file) return;
+    if (file.size > 5 * 1024 * 1024) return toast("The file must be smaller than 5 MB.", true);
     setBusy(true);
     const form = new FormData();
     form.set("file", file);
