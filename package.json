@@ -1,12 +1,13 @@
 {
-  "name": "web",
+  "name": "smart-mess-frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "package": "node deploy/package.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.6",

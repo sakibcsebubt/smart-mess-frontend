@@ -11,3 +11,4 @@ test-results/
 playwright-report/
 shots/
 *.log
+web.zip
